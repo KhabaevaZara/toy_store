@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админка — Игрушки</title>
+</head>
+<body>
+    <h1> Управление игрушками</h1>
+    <p><a href="/">← На главную</a></p>
+
+    <h2>Добавить игрушку</h2>
+    <form id="createForm">
+        <input name="name" placeholder="Название" required>
+        <input name="description" placeholder="Описание">
+        <input name="price" type="number" step="0.01" placeholder="Цена" required>
+        <input name="stock" type="number" placeholder="Количество" value="0">
+        <input name="age_group" placeholder="Возрастная группа (0+, 3+, 6+)">
+        <input name="image_url" placeholder="URL картинки">
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Список игрушек</h2>
+    <table id="toysTable">
+        <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Остаток</th><th></th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        
+        async function loadAdminToys() {
+            const res = await fetch('/api/toys');
+            const toys = await res.json();
+            const tbody = document.querySelector('#toysTable tbody');
+            tbody.innerHTML = toys.map(toy => `
+                <tr>
+                    <td>${toy.ID}</td>
+                    <td>${toy.name}</td>
+                    <td>${toy.price} ₽</td>
+                    <td>${toy.stock}</td>
+                    <td><span class="danger" onclick="deleteToy(${toy.ID})">Удалить</span></td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('createForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = Object.fromEntries(new FormData(form));
+            data.price = parseFloat(data.price);
+            data.stock = parseInt(data.stock) || 0;
+
+            const res = await fetch('/api/toys', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                form.reset();
+                loadAdminToys();
+            } else {
+                alert('Ошибка: ' + (await res.json()).error);
+            }
+        });
+
+        async function deleteToy(id) {
+            if (!confirm('Удалить игрушку?')) return;
+            await fetch(`/api/toys/${id}`, {method: 'DELETE'});
+            loadAdminToys();
+        }
+
+        loadAdminToys();
+    </script>
+</body>
+</html>

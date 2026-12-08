@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин детских игрушек</title>
+</head>
+<body>
+
+    <h1> Детские игрушки</h1>
+    <div class="controls">
+        <label>Возраст:
+            <select id="ageFilter">
+                <option value="">Все</option>
+                <option value="0+">0+</option>
+                <option value="3+">3+</option>
+                <option value="6+">6+</option>
+            </select>
+        </label>
+        <label>Сортировка:
+            
+            <select id="sortSelect">
+                <option value="price">По цене</option>
+                <option value="name">По названию</option>
+            </select>
+        </label>
+        <a href="/admin">Админка</a>
+    </div>
+    <div id="toysContainer" class="toys"></div>
+
+    <script>
+        
+        async function loadToys() {
+            const age = document.getElementById('ageFilter').value;
+            const sort = document.getElementById('sortSelect').value;
+            let url = '/api/toys?';
+            if (age) url += `age=${encodeURIComponent(age)}&`;
+            url += `sort=${sort}`;
+
+            const res = await fetch(url);
+            const toys = await res.json();
+            const container = document.getElementById('toysContainer');
+
+            if (!toys || toys.length === 0) {
+                container.innerHTML = '<p>Игрушек пока нет.</p>';
+                return;
+            }
+
+            container.innerHTML = toys.map(toy => `
+                <div class="toy-card">
+                    <img src="${toy.image_url || 'https'}" alt="${toy.name}">
+                    <h3>${toy.name}</h3>
+                    <p>${toy.description}</p>
+                    <p>Возраст: ${toy.age_group}</p>
+                    <p class="price">${toy.price} ₽</p>
+                    <p>В наличии: ${toy.stock} шт.</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('ageFilter').addEventListener('change', loadToys);
+        document.getElementById('sortSelect').addEventListener('change', loadToys);
+        loadToys();
+
+    </script>
+</body>
+</html>
