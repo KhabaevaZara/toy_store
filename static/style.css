@@ -1,0 +1,234 @@
+:root {
+  --cream: #FFF1E4;
+  --pink: #EDBECA;
+  --light-pink: #FFD6DC;
+  --text: #4a3535;
+  --white: #ffffff;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+
+.logo { 
+    font-size: 1.4rem; 
+    font-weight: bold; 
+    color: var(--text); 
+    text-decoration: none; 
+}
+
+
+header {
+  background: var(--pink);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+
+
+nav { 
+    display: flex; 
+    gap: 0.4rem; 
+    align-items: center;
+     flex-wrap: wrap; 
+    }
+
+nav a {
+  color: var(--text); 
+  text-decoration: none;
+  padding: 0.45rem 0.9rem; 
+  border-radius: 8px;
+  transition: background 0.2s; 
+  font-weight: 500;
+}
+
+
+nav a:hover, nav a.active 
+{ 
+    background: var(--light-pink);
+ }
+
+.cart-badge {
+  background: var(--white); 
+  color: var(--text);
+  border-radius: 999px; 
+  padding: 0.05rem 0.55rem;
+  font-size: 0.8rem;
+   font-weight: bold;
+    margin-left: 0.3rem;
+}
+
+.toy-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex; flex-direction: column;
+}
+
+.toys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+
+.toy-card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1); 
+}
+
+.toy-card img {
+  width: 100%;
+   height: 180px;
+   object-fit: cover;
+  border-radius: 8px; 
+  background: var(--light-pink);
+}
+
+.toy-card h3 { 
+    margin: 0.6rem 0 0.3rem; 
+    font-size: 1.05rem; 
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background: var(--pink);
+  color: var(--text);
+  border: none; 
+  border-radius: 8px;
+  font-size: 1rem; 
+  font-weight: 600;
+  cursor: pointer; 
+  text-decoration: none;
+  transition: background 0.2s;
+  text-align: center;
+}
+
+.btn:hover {
+     background: var(--light-pink); 
+    }
+
+
+.price { 
+    font-weight: bold;
+     color: #c96a7a;
+      font-size: 1.25rem;
+       margin: 0.5rem 0; 
+    }
+
+.controls {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  align-items: center;
+  background: var(--white);
+  padding: 1rem; border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 1rem;
+}
+
+
+.toy-card .desc { 
+    flex: 1; color: #777;
+     font-size: 0.9rem; 
+     margin: 0.2rem 0; 
+    }
+
+
+.btn:disabled { 
+    opacity: 0.5; 
+    cursor: not-allowed;
+ }
+
+.btn.ghost { 
+    background: transparent;
+     border: 2px solid var(--pink); 
+    }
+
+.btn.ghost:hover { 
+    background: var(--light-pink);
+ }
+
+
+select, input, textarea {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--pink);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  width: 100%;
+}
+
+
+select:focus, input:focus, textarea:focus {
+  outline: 2px solid var(--light-pink);
+  border-color: var(--light-pink);
+}
+
+
+
+.hero {
+  background: var(--light-pink);
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+
+.hero h1 { 
+    margin: 0 0 0.5rem;
+    font-size: 2rem; 
+}
+
+
+.about-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 1.5rem;
+}
+
+.about-card {
+  background: var(--white); 
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  border-top: 4px solid var(--pink);
+}
+
+
+.about-card h3 { margin-top: 0; }
+
+
+table { 
+    width: 100%; 
+    border-collapse: collapse;
+     background: var(--white);
+      border-radius: var(--radius);
+       overflow: hidden; 
+       margin-top: 1rem; 
+    }
+    
