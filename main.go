@@ -10,7 +10,6 @@ import (
 	"gorm.io/gorm"
 )
 
-// Toy — модель игрушки. GORM автоматически создаст таблицу `toys`.
 type Toy struct {
 	gorm.Model
 	Name        string  `json:"name" binding:"required"`
@@ -33,13 +32,11 @@ func initDB() {
 		log.Fatal("Не удалось подключиться к базе данных:", err)
 	}
 
-	// Автоматическая миграция: создаст таблицу, если её нет.
 	err = db.AutoMigrate(&Toy{})
 	if err != nil {
 		log.Fatal("Ошибка миграции:", err)
 	}
 
-	// Добавим пару игрушек для примера, если таблица пуста.
 	var count int64
 	db.Model(&Toy{}).Count(&count)
 	if count == 0 {
