@@ -145,3 +145,24 @@ func serveIndex(c *gin.Context) {
 func serveAdmin(c *gin.Context) {
 	c.HTML(http.StatusOK, "admin.html", nil)
 }
+
+func main() {
+	initDB()
+
+	r := gin.Default()
+	r.LoadHTMLGlob("templates/*")
+	r.GET("/", serveIndex)
+	r.GET("/admin", serveAdmin)
+
+	api := r.Group("/api")
+	{
+		api.GET("/toys", getToys)
+		api.GET("/toys/:id", getToy)
+		api.POST("/toys", createToy)
+		api.PUT("/toys/:id", updateToy)
+		api.DELETE("/toys/:id", deleteToy)
+	}
+
+	log.Println("Сервер запущен на http://localhost:8080")
+	r.Run(":8080")
+}
