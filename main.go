@@ -48,3 +48,100 @@ func initDB() {
 		db.Create(&seedToys)
 	}
 }
+
+func getToys(c *gin.Context) {
+	var toys []Toy
+	query := db
+
+	if age := c.Query("age"); age != "" {
+		query = query.Where("age_group = ?", age)
+	}
+
+	sort := c.DefaultQuery("sort", "price")
+	if sort == "name" {
+		query = query.Order("name asc")
+	} else {
+		query = query.Order("price asc")
+	}
+
+	query.Find(&toys)
+	c.JSON(http.StatusOK, toys)
+}
+
+func getToy(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Неверный ID"})
+		return
+	}
+
+	var toy Toy
+	if result := db.First(&toy, id); result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Игрушка не найдена"})
+		return
+	}
+	c.JSON(http.StatusOK, toy)
+}
+
+func createToy(c *gin.Context) {
+	var newToy Toy
+	if err := c.ShouldBindJSON(&newToy); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	db.Create(&newToy)
+	c.JSON(http.StatusCreated, newToy)
+}
+
+func updateToy(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Неверный ID"})
+		return
+	}
+
+	var toy Toy
+	if result := db.First(&toy, id); result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Игрушка не найдена"})
+		return
+	}
+
+	var input Toy
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	db.Model(&toy).Updates(Toy{
+		Name:        input.Name,
+		Description: input.Description,
+		Price:       input.Price,
+		Stock:       input.Stock,
+		AgeGroup:    input.AgeGroup,
+		ImageURL:    input.ImageURL,
+	})
+	c.JSON(http.StatusOK, toy)
+}
+
+func deleteToy(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Неверный ID"})
+		return
+	}
+
+	if result := db.Delete(&Toy{}, id); result.Error != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Ошибка удаления"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "Игрушка удалена"})
+}
+
+func serveIndex(c *gin.Context) {
+	c.HTML(http.StatusOK, "index.html", nil)
+}
+
+func serveAdmin(c *gin.Context) {
+	c.HTML(http.StatusOK, "admin.html", nil)
+}
