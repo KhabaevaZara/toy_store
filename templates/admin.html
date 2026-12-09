@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link rel="stylesheet" href="/static/style.css">
     <meta charset="UTF-8">
     <title>Админка — Игрушки</title>
 </head>
@@ -26,7 +27,7 @@
     </table>
 
     <script>
-        
+
         async function loadAdminToys() {
             const res = await fetch('/api/toys');
             const toys = await res.json();

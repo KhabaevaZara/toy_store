@@ -2,33 +2,65 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Магазин детских игрушек</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-    <h1> Детские игрушки</h1>
-    <div class="controls">
-        <label>Возраст:
-            <select id="ageFilter">
-                <option value="">Все</option>
-                <option value="0+">0+</option>
-                <option value="3+">3+</option>
-                <option value="6+">6+</option>
-            </select>
-        </label>
-        <label>Сортировка:
-            
-            <select id="sortSelect">
-                <option value="price">По цене</option>
-                <option value="name">По названию</option>
-            </select>
-        </label>
-        <a href="/admin">Админка</a>
+    <div id="preloader">
+        <div class="loader-text">Игрушкин</div>
     </div>
-    <div id="toysContainer" class="toys"></div>
 
+    <header>
+        <a href="/" class="logo">Игрушкин</a>
+        <nav>
+            <a href="/" class="active">Каталог</a>
+            <a href="/about">О нас</a>
+            <a href="/contacts">Контакты</a>
+            <a href="/cart">Корзина<span class="cart-badge" id="cartCount">0</span></a>
+            <a href="/admin">Админ</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Детские игрушки с любовью</h1>
+            <p>Мягкие, безопасные и очень интересные — для малышей и школьников.</p>
+        </div>
+
+        <div class="controls">
+            <label>Возраст:
+                <select id="ageFilter">
+                    <option value="">Все</option>
+                    <option value="0+">0+</option>
+                    <option value="3+">3+</option>
+                    <option value="6+">6+</option>
+                </select>
+            </label>
+            <label>Сортировка:
+                <select id="sortSelect">
+                    <option value="price">По цене</option>
+                    <option value="name">По названию</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="toysContainer" class="toys"></div>
+    </main>
+
+    <footer>© 2026 Игрушкин — игрушки, которые радуют</footer>
+
+    <script src="/static/cart.js"></script>
     <script>
-        
+
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('hidden');
+
+            setTimeout(() => preloader.remove(), 1000);
+        });
+
         async function loadToys() {
             const age = document.getElementById('ageFilter').value;
             const sort = document.getElementById('sortSelect').value;
@@ -41,26 +73,37 @@
             const container = document.getElementById('toysContainer');
 
             if (!toys || toys.length === 0) {
-                container.innerHTML = '<p>Игрушек пока нет.</p>';
+                container.innerHTML = '<div class="empty">Игрушек пока нет.</div>';
                 return;
             }
 
             container.innerHTML = toys.map(toy => `
                 <div class="toy-card">
-                    <img src="${toy.image_url || 'https'}" alt="${toy.name}">
-                    <h3>${toy.name}</h3>
-                    <p>${toy.description}</p>
-                    <p>Возраст: ${toy.age_group}</p>
-                    <p class="price">${toy.price} ₽</p>
-                    <p>В наличии: ${toy.stock} шт.</p>
+                    <div class="toy-image-container">
+                        <!-- Если картинки нет, показываем плейсхолдер с мишкой -->
+                        <img src="${toy.image_url || 'https://api.dicebear.com/7.x/shapes/svg?seed=Toy&backgroundColor=FFD6DC'}" alt="${toy.name}">
+                    </div>
+                    <div class="toy-info">
+                        <h3>${toy.name}</h3>
+                        <p class="toy-desc">${toy.description || 'Отличный подарок для вашего ребенка'}</p>
+                        <div class="toy-meta">
+                            <span>Возраст: ${toy.age_group || '0+'}</span>
+                            <span>В наличии: ${toy.stock}</span>
+                        </div>
+                        <div class="price">${toy.price.toFixed(0)} ₽</div>
+                        <button class="btn" onclick='addToCart(${JSON.stringify(toy)})'
+                            ${toy.stock <= 0 ? 'disabled' : ''}>
+                            ${toy.stock > 0 ? 'В корзину' : 'Нет в наличии'}
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
 
         document.getElementById('ageFilter').addEventListener('change', loadToys);
         document.getElementById('sortSelect').addEventListener('change', loadToys);
+        
         loadToys();
-
     </script>
 </body>
 </html>
