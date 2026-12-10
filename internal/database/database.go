@@ -13,48 +13,23 @@ func InitDB() {
 	var err error
 	DB, err = gorm.Open(sqlite.Open("toys.db"), &gorm.Config{})
 	if err != nil {
-		log.Fatal("Ошибка подключения к БД:", err)
+		log.Fatal("Не удалось подключиться к базе данных:", err)
 	}
 
-	// Миграция всех таблиц
-	err = DB.AutoMigrate(
-		&models.User{},
-		&models.Category{},
-		&models.Toy{},
-		&models.Review{},
-		&models.Order{},
-		&models.OrderItem{},
-	)
-	if err != nil {
+	if err := DB.AutoMigrate(&models.Toy{}, &models.Order{}); err != nil {
 		log.Fatal("Ошибка миграции:", err)
 	}
 
-	SeedData()
-}
-
-func SeedData() {
 	var count int64
-	DB.Model(&models.Category{}).Count(&count)
-	if count > 0 {
-		return
+	DB.Model(&models.Toy{}).Count(&count)
+	if count == 0 {
+		seed := []models.Toy{
+			{Name: "Плюшевый мишка", Description: "Мягкий и большой", Price: 1990, Stock: 10, AgeGroup: "0+", ImageURL: "https://placekitten.com/300/300"},
+			{Name: "Конструктор LEGO", Description: "500 деталей", Price: 3490, Stock: 5, AgeGroup: "6+", ImageURL: "https://placekitten.com/301/300"},
+			{Name: "Машинка на радиоуправлении", Description: "Скорость до 20 км/ч", Price: 2590, Stock: 8, AgeGroup: "3+", ImageURL: "https://placekitten.com/302/300"},
+			{Name: "Кукла «Алиса»", Description: "С аксессуарами", Price: 1490, Stock: 15, AgeGroup: "3+", ImageURL: "https://placekitten.com/303/300"},
+			{Name: "Настольная игра «Весёлые клетки»", Description: "Для всей семьи, 2-4 игрока", Price: 1290, Stock: 12, AgeGroup: "6+", ImageURL: "https://placekitten.com/304/300"},
+		}
+		DB.Create(&seed)
 	}
-
-	// Создаем категории
-	catSoft := models.Category{Name: "Мягкие игрушки", Slug: "soft"}
-	catLego := models.Category{Name: "Конструкторы", Slug: "lego"}
-	DB.Create(&catSoft)
-	DB.Create(&catLego)
-
-	// Создаем админа
-	DB.Create(&models.User{Name: "Admin", Email: "admin@toy.ru", Password: "admin123", Role: "admin"})
-
-	// Игрушки
-	toys := []models.Toy{
-		{Name: "Плюшевый мишка", Price: 1990, Stock: 10, AgeGroup: "0+", CategoryID: catSoft.ID},
-		{Name: "LEGO City", Price: 3490, Stock: 5, AgeGroup: "6+", CategoryID: catLego.ID},
-	}
-	DB.Create(&toys)
-
-	// Отзывы
-	DB.Create(&models.Review{ToyID: toys[0].ID, UserName: "Анна", Rating: 5, Comment: "Очень мягкий!"})
 }

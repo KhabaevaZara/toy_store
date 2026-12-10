@@ -443,6 +443,109 @@ select:focus {
 }
 
 
+
+.admin-header {
+  margin-bottom: 2rem;
+}
+.admin-header a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.admin-header a:hover {
+  color: var(--text-main);
+}
+
+
+.admin-form-section {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 3rem;
+}
+.admin-form-section h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.admin-form .form-group {
+  margin-bottom: 0;
+}
+.admin-form input {
+  padding: 0.8rem 1rem;
+  width: 100%;
+}
+.admin-form button {
+  height: 48px; 
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.admin-table-section {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.admin-table-section h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-table th {
+  background: var(--light-pink);
+  color: var(--text-main);
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  padding: 1rem;
+  text-align: left;
+}
+.admin-table th:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+.admin-table th:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--cream);
+  color: var(--text-main);
+}
+.admin-table tr:hover td {
+  background: #faf8f5; 
+}
+
+.btn-delete {
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.btn-delete:hover {
+  background: #c0392b;
+  color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .admin-form-section, .admin-table-section { padding: 1.5rem; }
+  .admin-table { display: block; overflow-x: auto; }
+}
+
+
 table {
   width: 100%;
   border-collapse: collapse;

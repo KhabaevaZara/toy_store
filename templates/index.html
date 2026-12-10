@@ -80,8 +80,7 @@
             container.innerHTML = toys.map(toy => `
                 <div class="toy-card">
                     <div class="toy-image-container">
-                        <!-- Если картинки нет, показываем плейсхолдер с мишкой -->
-                        <img src="${toy.image_url || 'https://api.dicebear.com/7.x/shapes/svg?seed=Toy&backgroundColor=FFD6DC'}" alt="${toy.name}">
+                        <img src="${toy.image_url || 'https:'}" alt="${toy.name}">
                     </div>
                     <div class="toy-info">
                         <h3>${toy.name}</h3>
